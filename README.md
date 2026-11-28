@@ -1,28 +1,24 @@
-# Haraj Redesign — UX Prototype
+# Haraj+ — IT352 UX Redesign
 
-A responsive Arabic RTL concept created for the IT352 Human Computer Interaction project.
+A responsive Arabic RTL marketplace concept focused on reducing visual clutter and making key listing information easier to scan.
 
-## Run locally
-Open `index.html` in a browser. No build tools are required.
+## Run
+Open `index.html` in a browser. No build step is required.
 
-## Features demonstrated
-- Search by product name
-- Category filtering
-- City and condition filters
-- Sort by price (low/high) and newest
-- Advertisement details modal
+## Interactions
+- Keyword search
+- Category selection
+- City, price range, and condition filters
+- Sort by newest / lowest / highest price
+- Listing details modal
 - Favorite toggle
-- Demo add-ad form (local in-memory only)
+- Demo add-ad form with local in-memory state
 
-## Important limitations
-This is a front-end demonstration with sample data. It does not connect to Haraj, a real seller, payment service, or backend. No real advertisements are published.
+## Images
+Product photography in `assets/` was generated for this design concept. Listings are sample data and are not real offers.
 
-## Publish with GitHub Pages
-1. Create a GitHub repository.
-2. Upload `index.html`, `style.css`, `app.js`, and the `assets/` folder (if used).
-3. Open Settings → Pages.
-4. Choose Deploy from a branch, select `main` and `/root`.
-5. Save and wait for the public URL.
+## Important
+This is a front-end demonstration only. It does not connect to Haraj, real sellers, accounts, messaging, payments, or a backend. It is not an official Haraj product.
 
-## Academic note
-The GitHub website is a coding/portfolio deliverable. For IT352 Task 7, the assignment separately requires a visual programming platform. Build and share an interactive prototype in FlutterFlow Studio (or another approved visual programming platform) and submit its share link or a 2-minute demonstration video.
+## GitHub Pages
+Upload `index.html`, `style.css`, `app.js`, and the complete `assets/` folder to the repository root. GitHub Pages can publish static HTML/CSS/JS files from a selected branch and folder. In Settings → Pages, choose Deploy from a branch, select `main` and `/(root)`, then Save.

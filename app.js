@@ -1,31 +1,33 @@
 const ads=[
-{id:1,title:"آيفون 14 — 128GB",price:1450,city:"جدة",condition:"مستعمل",category:"إلكترونيات",emoji:"📱",date:6,description:"جهاز نظيف، يعمل بشكل ممتاز. توجد خدوش استخدام بسيطة موضحة عند المعاينة."},
-{id:2,title:"طاولة قهوة خشبية",price:220,city:"مكة",condition:"مستعمل",category:"أثاث",emoji:"🪑",date:5,description:"طاولة بحالة جيدة ومناسبة لغرفة المعيشة."},
-{id:3,title:"لابتوب للعمل والدراسة",price:2800,city:"جدة",condition:"جديد",category:"أجهزة",emoji:"💻",date:4,description:"لابتوب جديد، مناسب للدراسة والعمل المكتبي."},
-{id:4,title:"كامري 2018",price:46500,city:"الرياض",condition:"مستعمل",category:"سيارات",emoji:"🚗",date:3,description:"السيارة بحالة جيدة، والفحص متاح للمشتري الجاد."},
-{id:5,title:"سماعة لاسلكية",price:180,city:"جدة",condition:"جديد",category:"إلكترونيات",emoji:"🎧",date:2,description:"سماعة جديدة مع علبة الشحن."},
-{id:6,title:"مكتب دراسة",price:350,city:"مكة",condition:"مستعمل",category:"أثاث",emoji:"🪵",date:1,description:"مكتب عملي بمقاس مناسب للغرف الصغيرة."}
+{id:1,title:"تويوتا كامري 2022",price:95000,city:"الرياض",condition:"مستعمل",category:"سيارات",image:"assets/camry.webp",posted:"منذ يوم",desc:"سيارة بحالة ممتازة، صور توضيحية ضمن نموذج المشروع. الفحص متاح للمشتري الجاد."},
+{id:2,title:"iPhone 15 Pro – 256GB",price:4200,city:"الدمام",condition:"جديد",category:"جوالات",image:"assets/iphone.webp",posted:"منذ 7 ساعات",desc:"هاتف جديد بسعة 256GB. تفاصيل المنتج والسعر والموقع ظاهرة لتسهيل المقارنة."},
+{id:3,title:"كنبة زاوية فاخرة",price:2200,city:"جدة",condition:"مستعمل",category:"أثاث",image:"assets/sofa.webp",posted:"منذ 5 ساعات",desc:"كنبة زاوية بتصميم معاصر، بحالة جيدة. الصورة تمثل المنتج في النموذج التجريبي."},
+{id:4,title:"بلايستيشن 5 (PS5)",price:1650,city:"الرياض",condition:"مستعمل",category:"أجهزة",image:"assets/ps5.webp",posted:"منذ ساعتين",desc:"جهاز ألعاب منزلي مع يد تحكم. الإعلان تجريبي ولا يمثل بائعاً حقيقياً."}
 ];
-let activeCategory="الكل";
+let activeCategory="الكل", pendingFilters={city:"",min:"",max:"",condition:""};
 const $=id=>document.getElementById(id);
+function showToast(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
 function render(){
- let list=ads.filter(a=>(activeCategory==="الكل"||a.category===activeCategory)&&a.title.includes($("searchInput").value.trim())&&(!$("cityFilter").value||a.city===$("cityFilter").value)&&(!$("conditionFilter").value||a.condition===$("conditionFilter").value));
- const sort=$("sortSelect").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);else if(sort==="high")list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>b.date-a.date);
- $("resultCount").textContent=`${list.length} إعلانات`;
- $("cards").innerHTML=list.length?list.map(a=>`<article class="card"><div class="photo" aria-hidden="true">${a.emoji}</div><div class="cardbody"><h3>${a.title}</h3><div class="price">${a.price.toLocaleString("en-US")} ر.س</div><div class="meta"><span>📍 ${a.city}</span><span>${a.condition}</span></div><div class="cardfoot"><button class="details" data-detail="${a.id}">تفاصيل الإعلان</button><button class="fav" aria-label="إضافة للمفضلة" data-fav="${a.id}">♡</button></div></div></article>`).join(""):`<div class="empty">ما لقينا نتائج مطابقة. جرّب تغيير كلمات البحث أو الفلاتر.</div>`;
+ const q=$("searchInput").value.trim().toLowerCase();
+ let list=ads.filter(a=>(activeCategory==="الكل"||a.category===activeCategory)&&(!q||(a.title+" "+a.category+" "+a.city).toLowerCase().includes(q))&&(!pendingFilters.city||a.city===pendingFilters.city)&&(!pendingFilters.condition||a.condition===pendingFilters.condition)&&(!pendingFilters.min||a.price>=Number(pendingFilters.min))&&(!pendingFilters.max||a.price<=Number(pendingFilters.max)));
+ const sort=$("sortSelect").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);else if(sort==="high")list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>b.id-a.id);
+ $("resultCount").textContent=`${list.length} إعلانات تجريبية`;
+ $("listingGrid").innerHTML=list.length?list.map(a=>`<article class="listing-card"><div class="listing-photo"><img src="${a.image}" alt="صورة ${a.title}" loading="lazy"><span class="condition-badge ${a.condition==="مستعمل"?"used":""}">${a.condition}</span><button class="favorite" data-fav="${a.id}" aria-label="إضافة إلى المفضلة">♡</button></div><div class="listing-body"><h3 class="listing-title">${a.title}</h3><div class="listing-price">${a.price.toLocaleString("en-US")} ر.س</div><div class="listing-meta"><span>⌖ ${a.city}</span><span>◷ ${a.posted}</span></div><div class="card-action"><button class="details-link" data-details="${a.id}">عرض التفاصيل ←</button><span class="posted">إعلان تجريبي</span></div></div></article>`).join(""):`<div class="empty-state">ما لقينا نتائج مطابقة. جرّب تغيير كلمات البحث أو إعادة تعيين الفلاتر.</div>`;
 }
-document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".cat.active")?.classList.remove("active");b.classList.add("active");activeCategory=b.dataset.category;render()}));
-["searchInput","cityFilter","conditionFilter","sortSelect"].forEach(id=>$(id).addEventListener("input",render));
-$("searchBtn").onclick=render;
-$("clearBtn").onclick=()=>{$("searchInput").value="";$("cityFilter").value="";$("conditionFilter").value="";$("sortSelect").value="newest";activeCategory="الكل";document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.category==="الكل"));render()};
-$("nearbyBtn").onclick=()=>{$("cityFilter").value="جدة";render()};
-$("cards").addEventListener("click",e=>{
- const detail=e.target.closest("[data-detail]");if(detail){const a=ads.find(x=>x.id==detail.dataset.detail);$("detailContent").innerHTML=`<div class="photo">${a.emoji}</div><h2 id="detailTitle">${a.title}</h2><div class="price">${a.price.toLocaleString("en-US")} ر.س</div><p>📍 ${a.city} • ${a.condition}</p><p>${a.description}</p><button class="primary" onclick="alert('هذا نموذج تجريبي — لا يتم الاتصال ببائع حقيقي.')">تواصل مع البائع (تجريبي)</button>`;$("detailModal").classList.remove("hidden")}
- const fav=e.target.closest("[data-fav]");if(fav){fav.textContent=fav.textContent==="♡"?"♥":"♡";fav.style.color=fav.textContent==="♥"?"#c33":"inherit"}
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();render();$("listings").scrollIntoView({behavior:"smooth"})});
+document.querySelectorAll("[data-quick]").forEach(b=>b.addEventListener("click",()=>{$("searchInput").value=b.dataset.quick==="سيارات"?"كامري":b.dataset.quick==="جوال"?"iPhone":b.dataset.quick==="أثاث"?"كنبة":"";render();$("listings").scrollIntoView({behavior:"smooth"})}));
+document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".category.active")?.classList.remove("active");b.classList.add("active");activeCategory=b.dataset.category;render()}));
+$("applyFilters").onclick=()=>{pendingFilters={city:$("cityFilter").value,min:$("minPrice").value,max:$("maxPrice").value,condition:$("conditionFilter").value};render();showToast("تم تطبيق الفلاتر")};
+$("resetFilters").onclick=()=>{$("cityFilter").value="";$("minPrice").value="";$("maxPrice").value="";$("conditionFilter").value="";pendingFilters={city:"",min:"",max:"",condition:""};render();showToast("تمت إعادة تعيين الفلاتر")};
+$("sortSelect").onchange=render;
+$("listingGrid").addEventListener("click",e=>{
+ const fav=e.target.closest("[data-fav]");if(fav){fav.classList.toggle("on");fav.textContent=fav.classList.contains("on")?"♥":"♡";showToast(fav.classList.contains("on")?"أضيف إلى المفضلة":"أزيل من المفضلة")}
+ const det=e.target.closest("[data-details]");if(det){const a=ads.find(x=>x.id===Number(det.dataset.details));$("detailsBody").innerHTML=`<img class="modal-product" src="${a.image}" alt="صورة ${a.title}"><span class="section-kicker">${a.category} · ${a.condition}</span><h2 id="modalTitle">${a.title}</h2><div class="modal-price">${a.price.toLocaleString("en-US")} ر.س</div><p class="modal-meta">⌖ ${a.city} &nbsp; · &nbsp; ${a.posted}</p><p class="modal-desc">${a.desc}</p><button class="primary-button" id="contactDemo">تواصل مع البائع (تجريبي)</button>`;$("detailsModal").classList.remove("hidden");$("contactDemo").onclick=()=>showToast("التواصل غير متاح في النموذج التجريبي") }
 });
-function openSell(){$("sellModal").classList.remove("hidden")}
-$("openSell").onclick=openSell;$("bottomSell").onclick=e=>{e.preventDefault();openSell()};
+function openAdd(){$("addModal").classList.remove("hidden")}
+$("openAdd").onclick=openAdd;
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.add("hidden"));
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.add("hidden")}));
-$("sellForm").onsubmit=e=>{e.preventDefault();ads.unshift({id:Date.now(),title:$("newTitle").value,price:Number($("newPrice").value),city:$("newCity").value,condition:$("newCondition").value,category:"أجهزة",emoji:"📦",date:Date.now(),description:"إعلان تجريبي تمت إضافته محلياً."});$("sellModal").classList.add("hidden");$("sellForm").reset();render();alert("تمت إضافة الإعلان إلى هذه المعاينة فقط.")};
+$("addForm").onsubmit=e=>{e.preventDefault();ads.unshift({id:Date.now(),title:$("newTitle").value,price:Number($("newPrice").value),city:$("newCity").value,condition:$("newCondition").value,category:"أجهزة",image:"assets/iphone.webp",posted:"الآن",desc:"إعلان أضيف محلياً في المعاينة فقط."});$("addModal").classList.add("hidden");$("addForm").reset();activeCategory="الكل";document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b.dataset.category==="الكل"));render();showToast("تمت إضافة الإعلان إلى المعاينة فقط")};
+$("messagesBtn").onclick=()=>showToast("الرسائل غير متاحة في النموذج التجريبي");$("accountBtn").onclick=()=>showToast("الحساب غير متاح في النموذج التجريبي");
 render();
