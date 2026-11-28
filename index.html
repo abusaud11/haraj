@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Haraj redesign concept - cleaner browsing and clearer listings">
+<title>حراج | تجربة تصفح أوضح</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="الرئيسية">حراج<span>+</span></a>
+  <div class="search"><input id="searchInput" type="search" placeholder="وش تدور عليه؟" aria-label="ابحث عن منتج"><button id="searchBtn">بحث</button></div>
+  <button class="sell" id="openSell">+ أضف إعلان</button>
+</header>
+<nav class="categories" aria-label="التصنيفات">
+  <button class="cat active" data-category="الكل">الكل</button><button class="cat" data-category="إلكترونيات">إلكترونيات</button>
+  <button class="cat" data-category="سيارات">سيارات</button><button class="cat" data-category="أثاث">أثاث</button><button class="cat" data-category="أجهزة">أجهزة</button>
+</nav>
+<main class="container">
+  <section class="intro"><div><p class="eyebrow">تجربة حراج — تصور مبدئي</p><h1>تلقى اللي تدور عليه، بدون زحمة.</h1><p>معلومات أساسية واضحة، وفلاتر تساعدك توصل بسرعة.</p></div><div class="quick"><span>عرض النتائج</span><button id="nearbyBtn">الأقرب لك</button><button id="clearBtn">مسح الفلاتر</button></div></section>
+  <section class="toolbar"><div><strong id="resultCount">6 إعلانات</strong><span class="muted"> • نتائج تجريبية</span></div><div class="filters">
+    <select id="cityFilter" aria-label="المدينة"><option value="">كل المدن</option><option>جدة</option><option>الرياض</option><option>مكة</option></select>
+    <select id="conditionFilter" aria-label="حالة المنتج"><option value="">كل الحالات</option><option>جديد</option><option>مستعمل</option></select>
+    <select id="sortSelect" aria-label="ترتيب النتائج"><option value="newest">الأحدث</option><option value="low">السعر: الأقل أولاً</option><option value="high">السعر: الأعلى أولاً</option></select>
+  </div></section>
+  <section id="cards" class="grid" aria-live="polite"></section>
+</main>
+<nav class="bottomnav"><a class="selected" href="#">الرئيسية</a><a href="#cards">البحث</a><a href="#" id="bottomSell">إضافة</a><a href="#">المفضلة</a><a href="#">حسابي</a></nav>
+<div class="modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="dialog"><button class="close" data-close="detailModal" aria-label="إغلاق">×</button><div id="detailContent"></div></div></div>
+<div class="modal hidden" id="sellModal" role="dialog" aria-modal="true" aria-labelledby="sellTitle"><div class="dialog"><button class="close" data-close="sellModal" aria-label="إغلاق">×</button><h2 id="sellTitle">إضافة إعلان تجريبي</h2><form id="sellForm"><label>اسم المنتج<input required id="newTitle" placeholder="مثال: آيفون 14"></label><label>السعر (ريال)<input required id="newPrice" type="number" min="1"></label><label>المدينة<select id="newCity"><option>جدة</option><option>الرياض</option><option>مكة</option></select></label><label>الحالة<select id="newCondition"><option>مستعمل</option><option>جديد</option></select></label><button class="primary" type="submit">معاينة الإعلان وإضافته</button><p class="muted small">هذه نسخة واجهة تجريبية؛ لا يتم نشر إعلان حقيقي أو إرسال بيانات إلى خادم.</p></form></div></div>
+<script src="app.js"></script>
+</body></html>
