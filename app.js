@@ -1,8 +1,8 @@
 const ads=[
-{id:1,title:"تويوتا كامري 2022",price:95000,city:"الرياض",condition:"مستعمل",category:"سيارات",image:"camry.webp",posted:"منذ يوم",desc:"سيارة بحالة ممتازة، صور توضيحية ضمن نموذج المشروع. الفحص متاح للمشتري الجاد."},
-{id:2,title:"iPhone 15 Pro – 256GB",price:4200,city:"الدمام",condition:"جديد",category:"جوالات",image:"iphone.webp",posted:"منذ 7 ساعات",desc:"هاتف جديد بسعة 256GB. تفاصيل المنتج والسعر والموقع ظاهرة لتسهيل المقارنة."},
-{id:3,title:"كنبة زاوية فاخرة",price:2200,city:"جدة",condition:"مستعمل",category:"أثاث",image:"sofa.webp",posted:"منذ 5 ساعات",desc:"كنبة زاوية بتصميم معاصر، بحالة جيدة. الصورة تمثل المنتج في النموذج التجريبي."},
-{id:4,title:"بلايستيشن 5 (PS5)",price:1650,city:"الرياض",condition:"مستعمل",category:"أجهزة",image:"ps5.webp",posted:"منذ ساعتين",desc:"جهاز ألعاب منزلي مع يد تحكم. الإعلان تجريبي ولا يمثل بائعاً حقيقياً."}
+{id:1,title:"تويوتا كامري 2022",price:95000,city:"الرياض",condition:"مستعمل",category:"سيارات",image:"/haraj/camry.webp",posted:"منذ يوم",desc:"سيارة بحالة ممتازة، صور توضيحية ضمن نموذج المشروع. الفحص متاح للمشتري الجاد."},
+{id:2,title:"iPhone 15 Pro – 256GB",price:4200,city:"الدمام",condition:"جديد",category:"جوالات",image:"/haraj/iphone.webp",posted:"منذ 7 ساعات",desc:"هاتف جديد بسعة 256GB. تفاصيل المنتج والسعر والموقع ظاهرة لتسهيل المقارنة."},
+{id:3,title:"كنبة زاوية فاخرة",price:2200,city:"جدة",condition:"مستعمل",category:"أثاث",image:"/haraj/sofa.webp",posted:"منذ 5 ساعات",desc:"كنبة زاوية بتصميم معاصر، بحالة جيدة. الصورة تمثل المنتج في النموذج التجريبي."},
+{id:4,title:"بلايستيشن 5 (PS5)",price:1650,city:"الرياض",condition:"مستعمل",category:"أجهزة",image:"/haraj/ps5.webp",posted:"منذ ساعتين",desc:"جهاز ألعاب منزلي مع يد تحكم. الإعلان تجريبي ولا يمثل بائعاً حقيقياً."}
 ];
 let activeCategory="الكل",pendingFilters={city:"",min:"",max:"",condition:""};
 const $=id=>document.getElementById(id);
@@ -27,6 +27,6 @@ $("listingGrid").addEventListener("click",e=>{
 $("openAdd").onclick=()=>$("addModal").classList.remove("hidden");
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.add("hidden"));
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.add("hidden")}));
-$("addForm").onsubmit=e=>{e.preventDefault();ads.unshift({id:Date.now(),title:$("newTitle").value,price:Number($("newPrice").value),city:$("newCity").value,condition:$("newCondition").value,category:"أجهزة",image:"iphone.webp",posted:"الآن",desc:"إعلان أضيف محلياً في المعاينة فقط."});$("addModal").classList.add("hidden");$("addForm").reset();activeCategory="الكل";document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b.dataset.category==="الكل"));render();showToast("تمت إضافة الإعلان إلى المعاينة فقط")};
+$("addForm").onsubmit=e=>{e.preventDefault();ads.unshift({id:Date.now(),title:$("newTitle").value,price:Number($("newPrice").value),city:$("newCity").value,condition:$("newCondition").value,category:"أجهزة",image:"/haraj/iphone.webp",posted:"الآن",desc:"إعلان أضيف محلياً في المعاينة فقط."});$("addModal").classList.add("hidden");$("addForm").reset();activeCategory="الكل";document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b.dataset.category==="الكل"));render();showToast("تمت إضافة الإعلان إلى المعاينة فقط")};
 $("messagesBtn").onclick=()=>showToast("الرسائل غير متاحة في النموذج التجريبي");$("accountBtn").onclick=()=>showToast("الحساب غير متاح في النموذج التجريبي");
 render();
